@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>لوحة الطالب | مستر إسلام زكي</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/dashboard.css') }}"
+    >
+</head>
+
+<body>
+
+    <!-- =========================================
+         BACKGROUND
+    ========================================== -->
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <div class="science-particles">
+        <span>🧬</span>
+        <span>🔬</span>
+        <span>⚗️</span>
+        <span>🪨</span>
+        <span>✦</span>
+        <span>✧</span>
+    </div>
+
+
+    <!-- =========================================
+         NAVBAR
+    ========================================== -->
+
+    <header class="dashboard-navbar">
+
+        <a
+            href="{{ url_for('home') }}"
+            class="dashboard-brand"
+        >
+
+            <div class="brand-symbol">
+                🧬
+            </div>
+
+            <div class="brand-text">
+
+                <strong>
+                    مستر إسلام زكي
+                </strong>
+
+                <span>
+                    Science Education
+                </span>
+
+            </div>
+
+        </a>
+
+
+        <div class="dashboard-actions">
+
+            <a
+                href="{{ url_for('home') }}"
+                class="nav-link"
+            >
+                الرئيسية
+            </a>
+
+            <a
+                href="{{ url_for('subjects') }}"
+                class="nav-link"
+            >
+                المواد
+            </a>
+
+            <a
+                href="{{ url_for('profile') }}"
+                class="profile-button"
+            >
+                👤 حسابي
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================
+         MAIN
+    ========================================== -->
+
+    <main class="dashboard-page">
+
+
+        <!-- =====================================
+             WELCOME
+        ====================================== -->
+
+        <section class="welcome-section">
+
+            <div class="welcome-content">
+
+                <span class="welcome-label">
+                    STUDENT DASHBOARD
+                </span>
+
+                <h1>
+
+                    أهلاً يا
+
+                    <b>
+                        {{ user_name }}
+                    </b>
+
+                    👋
+
+                </h1>
+
+                <p>
+                    مستعد تكمل رحلتك في العلوم؟
+                    اختار المادة وابدأ التعلم.
+                </p>
+
+            </div>
+
+
+            <div class="welcome-science">
+
+                <div class="science-orbit orbit-one">
+                    <span>✦</span>
+                </div>
+
+                <div class="science-orbit orbit-two">
+                    <span>✦</span>
+                </div>
+
+                <div class="science-core">
+                    🧬
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             STUDENT INFO
+        ====================================== -->
+
+        <section class="student-info">
+
+            <div class="info-card">
+
+                <span>
+                    الطالب
+                </span>
+
+                <strong>
+                    {{ user_name }}
+                </strong>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <span>
+                    المرحلة الدراسية
+                </span>
+
+                <strong>
+                    {{ user_level }}
+                </strong>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <span>
+                    حالتك
+                </span>
+
+                <strong class="active-status">
+                    ● نشط
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             SECTION TITLE
+        ====================================== -->
+
+        <section class="dashboard-section-title">
+
+            <span>
+                LEARNING
+            </span>
+
+            <h2>
+                ابدأ <b>تعلمك</b>
+            </h2>
+
+            <p>
+                اختار من المواد المتاحة وابدأ رحلتك التعليمية.
+            </p>
+
+        </section>
+
+
+        <!-- =====================================
+             SUBJECTS
+        ====================================== -->
+
+        <section class="dashboard-subjects">
+
+
+            <article class="dashboard-subject-card">
+
+                <div class="subject-card-icon">
+                    🧬
+                </div>
+
+                <span>
+                    BIOLOGY
+                </span>
+
+                <h3>
+                    الأحياء
+                </h3>
+
+                <p>
+                    افهم عالم الكائنات الحية
+                    بطريقة بسيطة وممتعة.
+                </p>
+
+                <a
+                    href="{{ url_for('subject', subject_name='biology') }}"
+                >
+                    دخول المادة
+                    <b>←</b>
+                </a>
+
+            </article>
+
+
+            <article class="dashboard-subject-card">
+
+                <div class="subject-card-icon">
+                    🪨
+                </div>
+
+                <span>
+                    GEOLOGY
+                </span>
+
+                <h3>
+                    الجيولوجيا
+                </h3>
+
+                <p>
+                    اكتشف أسرار الأرض
+                    وتكوينها وتاريخها.
+                </p>
+
+                <a
+                    href="{{ url_for('subject', subject_name='geology') }}"
+                >
+                    دخول المادة
+                    <b>←</b>
+                </a>
+
+            </article>
+
+
+            <article class="dashboard-subject-card">
+
+                <div class="subject-card-icon">
+                    ⚗️
+                </div>
+
+                <span>
+                    INTEGRATED SCIENCE
+                </span>
+
+                <h3>
+                    العلوم المتكاملة
+                </h3>
+
+                <p>
+                    اربط فروع العلوم
+                    وافهم الصورة كاملة.
+                </p>
+
+                <a
+                    href="{{ url_for(
+                        'subject',
+                        subject_name='integrated-science'
+                    ) }}"
+                >
+                    دخول المادة
+                    <b>←</b>
+                </a>
+
+            </article>
+
+
+            <article class="dashboard-subject-card">
+
+                <div class="subject-card-icon">
+                    🔬
+                </div>
+
+                <span>
+                    SCIENCE
+                </span>
+
+                <h3>
+                    العلوم
+                </h3>
+
+                <p>
+                    ابني أساس قوي
+                    في العلوم.
+                </p>
+
+                <a
+                    href="{{ url_for(
+                        'subject',
+                        subject_name='science'
+                    ) }}"
+                >
+                    دخول المادة
+                    <b>←</b>
+                </a>
+
+            </article>
+
+
+        </section>
+
+        <!-- =====================================
+             QUICK ACTIONS
+        ====================================== -->
+
+        <section class="quick-section">
+
+            <div class="dashboard-section-title">
+
+                <span>
+                    QUICK ACCESS
+                </span>
+
+                <h2>
+                    اختصارات <b>سريعة</b>
+                </h2>
+
+            </div>
+
+
+            <div class="quick-grid">
+
+
+                <!-- GRADES -->
+
+                <a
+                    href="{{ url_for(
+                        'grades',
+                        level='secondary'
+                    ) }}"
+                    class="quick-card"
+                >
+
+                    <div class="quick-icon">
+                        🎓
+                    </div>
+
+                    <div>
+
+                        <span>
+                            YOUR JOURNEY
+                        </span>
+
+                        <h3>
+                            المراحل الدراسية
+                        </h3>
+
+                        <p>
+                            اختار سنتك الدراسية
+                            وابدأ التعلم.
+                        </p>
+
+                    </div>
+
+                    <b class="quick-arrow">
+                        ←
+                    </b>
+
+                </a>
+
+
+                <!-- CONTACT -->
+
+                <a
+                    href="{{ url_for('contact') }}"
+                    class="quick-card"
+                >
+
+                    <div class="quick-icon">
+                        📞
+                    </div>
+
+                    <div>
+
+                        <span>
+                            SUPPORT
+                        </span>
+
+                        <h3>
+                            تواصل معنا
+                        </h3>
+
+                        <p>
+                            اشترك أو تواصل
+                            مع مستر إسلام.
+                        </p>
+
+                    </div>
+
+                    <b class="quick-arrow">
+                        ←
+                    </b>
+
+                </a>
+
+
+                <!-- PROFILE -->
+
+                <a
+                    href="{{ url_for('profile') }}"
+                    class="quick-card"
+                >
+
+                    <div class="quick-icon">
+                        👤
+                    </div>
+
+                    <div>
+
+                        <span>
+                            ACCOUNT
+                        </span>
+
+                        <h3>
+                            حسابي
+                        </h3>
+
+                        <p>
+                            شاهد بيانات حسابك
+                            وإعداداتك.
+                        </p>
+
+                    </div>
+
+                    <b class="quick-arrow">
+                        ←
+                    </b>
+
+                </a>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             SUBSCRIPTION CTA
+        ====================================== -->
+
+        <section class="dashboard-cta">
+
+            <div class="cta-decoration decoration-one">
+                🧬
+            </div>
+
+            <div class="cta-decoration decoration-two">
+                🔬
+            </div>
+
+            <div class="cta-decoration decoration-three">
+                ✦
+            </div>
+
+
+            <div class="cta-content">
+
+                <span>
+                    READY TO LEARN?
+                </span>
+
+                <h2>
+                    مستعد تبدأ
+                    <b>رحلتك؟</b>
+                </h2>
+
+                <p>
+                    اختار المادة المناسبة ليك
+                    أو تواصل معنا لمعرفة تفاصيل الاشتراك.
+                </p>
+
+
+                <div class="cta-buttons">
+
+                    <a
+                        href="{{ url_for('subjects') }}"
+                        class="cta-primary"
+                    >
+                        🚀 ابدأ التعلم
+                    </a>
+
+                    <a
+                        href="{{ url_for('contact') }}"
+                        class="cta-secondary"
+                    >
+                        📞 تواصل معنا
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+
+    <footer class="dashboard-footer">
+
+        <h3>
+            مستر إسلام زكي
+        </h3>
+
+        <p>
+            الأحياء • الجيولوجيا • العلوم المتكاملة • العلوم
+        </p>
+
+        <small>
+            © 2026 Islam Zaki. All Rights Reserved.
+        </small>
+
+    </footer>
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script
+        src="{{ url_for('static', filename='js/main.js') }}"
+    ></script>
+
+</body>
+
+</html>  

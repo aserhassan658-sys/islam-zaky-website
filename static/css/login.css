@@ -1,0 +1,790 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    background: #05070b;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Cairo', sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 80% 15%,
+            rgba(255, 105, 15, 0.10),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 15% 80%,
+            rgba(255, 105, 15, 0.07),
+            transparent 30%
+        ),
+        #05070b;
+
+    color: white;
+
+    /* أهم تعديل: السماح بالـ Scroll */
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+
+/* =========================
+   BACKGROUND GLOW
+========================= */
+
+.background-glow {
+    position: fixed;
+
+    width: 400px;
+    height: 400px;
+
+    border-radius: 50%;
+
+    background: #ff6500;
+
+    filter: blur(150px);
+
+    opacity: 0.08;
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+.glow-one {
+    top: -180px;
+    right: -100px;
+
+    animation: glowMove 8s ease-in-out infinite;
+}
+
+.glow-two {
+    bottom: -200px;
+    left: -100px;
+
+    animation: glowMove 10s ease-in-out infinite reverse;
+}
+
+@keyframes glowMove {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(50px, -30px);
+    }
+}
+
+
+/* =========================
+   PARTICLES
+========================= */
+
+.particles {
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+.particles span {
+    position: absolute;
+
+    width: 4px;
+    height: 4px;
+
+    border-radius: 50%;
+
+    background: #ff7818;
+
+    box-shadow:
+        0 0 12px rgba(255, 120, 24, 0.7);
+
+    opacity: 0.45;
+
+    animation: particleFloat 7s linear infinite;
+}
+
+.particles span:nth-child(1) {
+    top: 15%;
+    left: 10%;
+}
+
+.particles span:nth-child(2) {
+    top: 70%;
+    left: 18%;
+    animation-delay: 2s;
+}
+
+.particles span:nth-child(3) {
+    top: 25%;
+    left: 85%;
+    animation-delay: 1s;
+}
+
+.particles span:nth-child(4) {
+    top: 80%;
+    left: 75%;
+    animation-delay: 3s;
+}
+
+.particles span:nth-child(5) {
+    top: 40%;
+    left: 5%;
+    animation-delay: 4s;
+}
+
+.particles span:nth-child(6) {
+    top: 12%;
+    left: 60%;
+    animation-delay: 1.5s;
+}
+
+.particles span:nth-child(7) {
+    top: 90%;
+    left: 45%;
+    animation-delay: 2.5s;
+}
+
+.particles span:nth-child(8) {
+    top: 55%;
+    left: 92%;
+    animation-delay: 3.5s;
+}
+
+.particles span:nth-child(9) {
+    top: 35%;
+    left: 35%;
+    animation-delay: 4.5s;
+}
+
+.particles span:nth-child(10) {
+    top: 65%;
+    left: 55%;
+    animation-delay: 5s;
+}
+
+@keyframes particleFloat {
+
+    0% {
+        transform: translateY(30px) scale(0.7);
+        opacity: 0;
+    }
+
+    30% {
+        opacity: 0.5;
+    }
+
+    70% {
+        opacity: 0.35;
+    }
+
+    100% {
+        transform: translateY(-100px) scale(1.2);
+        opacity: 0;
+    }
+}
+
+
+/* =========================
+   LOGIN PAGE
+========================= */
+
+.login-page {
+    min-height: 100vh;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 40px 20px;
+
+    position: relative;
+
+    z-index: 2;
+
+    /* مهم: ما نقفلش الـ Scroll هنا */
+    overflow: visible;
+}
+
+
+/* =========================
+   LOGIN CARD
+========================= */
+
+.login-card {
+
+    width: min(470px, 100%);
+
+    padding: 38px;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(20, 23, 30, 0.88),
+            rgba(8, 10, 14, 0.88)
+        );
+
+    border:
+        1px solid rgba(255, 255, 255, 0.08);
+
+    border-radius: 30px;
+
+    backdrop-filter: blur(25px);
+
+    box-shadow:
+        0 35px 100px rgba(0, 0, 0, 0.55),
+        0 0 60px rgba(255, 100, 10, 0.05);
+
+    animation: cardAppear 0.8s ease forwards;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+.login-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 15%;
+
+    width: 70%;
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 120, 24, 0.8),
+            transparent
+        );
+}
+
+@keyframes cardAppear {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(30px)
+            scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* =========================
+   LOGO
+========================= */
+
+.login-logo {
+
+    width: 82px;
+    height: 82px;
+
+    margin: 0 auto 15px;
+
+    background: white;
+
+    border-radius: 22px;
+
+    overflow: hidden;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    box-shadow:
+        0 0 30px rgba(255, 105, 10, 0.18);
+
+    animation:
+        logoFloat 4s ease-in-out infinite;
+
+    transition: 0.3s;
+}
+
+.login-logo:hover {
+
+    transform:
+        scale(1.07)
+        rotate(-2deg);
+
+    box-shadow:
+        0 0 45px rgba(255, 105, 10, 0.35);
+}
+
+.login-logo img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+@keyframes logoFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+
+/* =========================
+   BRAND
+========================= */
+
+.brand h1 {
+
+    font-size: 20px;
+
+    font-weight: 900;
+}
+
+.brand span {
+
+    color: #ff7818;
+
+    font-size: 9px;
+
+    letter-spacing: 3px;
+}
+
+
+/* =========================
+   WELCOME
+========================= */
+
+.welcome {
+
+    margin: 28px 0;
+}
+
+.welcome > span {
+
+    color: #ff8b3d;
+
+    font-size: 11px;
+
+    font-weight: 700;
+}
+
+.welcome h2 {
+
+    font-size: 28px;
+
+    line-height: 1.5;
+
+    margin: 6px 0;
+}
+
+.welcome h2 b {
+
+    color: #ff7818;
+
+    display: block;
+}
+
+.welcome p {
+
+    color: #858892;
+
+    font-size: 12px;
+
+    line-height: 1.9;
+}
+
+
+/* =========================
+   FORM
+========================= */
+
+.login-form {
+
+    text-align: right;
+}
+
+.input-group {
+
+    margin-bottom: 18px;
+}
+
+.input-group label {
+
+    display: block;
+
+    color: #b9bbc2;
+
+    font-size: 12px;
+
+    margin-bottom: 8px;
+}
+
+.input-group input {
+
+    width: 100%;
+
+    height: 54px;
+
+    padding: 0 17px;
+
+    border-radius: 14px;
+
+    border:
+        1px solid rgba(255, 255, 255, 0.08);
+
+    background:
+        rgba(255, 255, 255, 0.035);
+
+    color: white;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    outline: none;
+
+    transition: 0.3s;
+}
+
+.input-group input::placeholder {
+
+    color: #555963;
+}
+
+.input-group input:focus {
+
+    border-color:
+        rgba(255, 120, 24, 0.7);
+
+    background:
+        rgba(255, 120, 24, 0.035);
+
+    box-shadow:
+        0 0 0 4px rgba(255, 120, 24, 0.07),
+        0 0 25px rgba(255, 120, 24, 0.06);
+}
+
+
+/* =========================
+   LOGIN BUTTON
+========================= */
+
+.login-button {
+
+    width: 100%;
+
+    height: 56px;
+
+    margin-top: 5px;
+
+    border: 0;
+
+    border-radius: 14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff9b45,
+            #ff5c00
+        );
+
+    color: white;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    box-shadow:
+        0 10px 35px rgba(255, 90, 0, 0.18);
+
+    transition: 0.3s;
+}
+
+.login-button strong {
+
+    font-size: 20px;
+
+    transition: 0.3s;
+}
+
+.login-button:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 15px 45px rgba(255, 90, 0, 0.32);
+}
+
+.login-button:hover strong {
+
+    transform: translateX(-5px);
+}
+
+
+/* =========================
+   DIVIDER
+========================= */
+
+.divider {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin: 24px 0;
+
+    color: #555963;
+
+    font-size: 11px;
+}
+
+.divider::before,
+.divider::after {
+
+    content: "";
+
+    flex: 1;
+
+    height: 1px;
+
+    background:
+        rgba(255, 255, 255, 0.07);
+}
+
+
+/* =========================
+   GOOGLE
+========================= */
+
+.google-button {
+
+    width: 100%;
+
+    height: 52px;
+
+    border-radius: 14px;
+
+    border:
+        1px solid rgba(255, 255, 255, 0.08);
+
+    background:
+        rgba(255, 255, 255, 0.025);
+
+    color: #777b85;
+
+    font-family: inherit;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    position: relative;
+
+    cursor: not-allowed;
+}
+
+.google-icon {
+
+    font-family: Arial, sans-serif;
+
+    font-weight: 900;
+
+    font-size: 18px;
+}
+
+.google-button small {
+
+    position: absolute;
+
+    left: 12px;
+
+    font-size: 8px;
+
+    color: #ff7818;
+}
+
+
+/* =========================
+   REGISTER
+========================= */
+
+.register-link {
+
+    margin-top: 24px;
+
+    font-size: 11px;
+
+    color: #70737c;
+}
+
+.register-link a {
+
+    color: #ff7818;
+
+    font-weight: 700;
+
+    margin-right: 5px;
+
+    transition: 0.3s;
+}
+
+.register-link a:hover {
+
+    color: #ffad72;
+}
+
+
+/* =========================
+   MESSAGES
+========================= */
+
+.messages {
+
+    margin-bottom: 18px;
+}
+
+.message {
+
+    padding: 11px;
+
+    border-radius: 12px;
+
+    background:
+        rgba(255, 80, 40, 0.08);
+
+    border:
+        1px solid rgba(255, 80, 40, 0.18);
+
+    color: #ff9b75;
+
+    font-size: 11px;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.login-footer {
+
+    margin-top: 28px;
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    opacity: 0.45;
+}
+
+.login-footer span {
+
+    animation:
+        miniFloat 3s ease-in-out infinite;
+}
+
+.login-footer span:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.login-footer span:nth-child(3) {
+    animation-delay: 0.8s;
+}
+
+.login-footer span:nth-child(4) {
+    animation-delay: 1.2s;
+}
+
+@keyframes miniFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 520px) {
+
+    .login-page {
+
+        padding: 30px 15px;
+
+        /* يسمح للصفحة إنها تنزل */
+        align-items: flex-start;
+    }
+
+    .login-card {
+
+        padding: 28px 22px;
+
+        border-radius: 24px;
+    }
+
+    .welcome h2 {
+
+        font-size: 24px;
+    }
+}

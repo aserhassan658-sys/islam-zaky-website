@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>حسابي | مستر إسلام زكي</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/profile.css') }}">
+
+</head>
+
+<body>
+
+    <!-- Background -->
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <div class="particles">
+
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </div>
+
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <a href="{{ url_for('home') }}" class="back-button">
+
+            ← الرجوع للرئيسية
+
+        </a>
+
+    </header>
+
+
+    <!-- PROFILE -->
+
+    <main class="profile-page">
+
+        <section class="profile-card">
+
+            <div class="profile-image">
+
+                <img src="{{ url_for('static', filename='images/logo.png') }}"
+                     alt="Profile">
+
+            </div>
+
+            <div class="welcome">
+
+                <span>
+                    👋 أهلاً بك
+                </span>
+
+                <h1>
+
+                    {{ user["name"] }}
+
+                </h1>
+
+                <p>
+
+                    بيانات حسابك الشخصي
+
+                </p>
+
+            </div>
+
+            <div class="profile-info">
+
+                <div class="info-box">
+
+                    <span>👤 الاسم</span>
+
+                    <h3>{{ user["name"] }}</h3>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <span>📧 البريد الإلكتروني</span>
+
+                    <h3>{{ user["email"] }}</h3>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <span>🎓 المرحلة الدراسية</span>
+
+                    <h3>{{ user["level"] }}</h3>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <span>📅 تاريخ إنشاء الحساب</span>
+
+                    <h3>{{ user["created_at"][:10] }}</h3>
+
+                </div>
+
+            </div>
+
+
+            <div class="profile-buttons">
+
+                <a href="{{ url_for('home') }}"
+                   class="home-button">
+
+                    🏠 الرئيسية
+
+                </a>
+
+                <a href="{{ url_for('logout') }}"
+                   class="logout-button">
+
+                    🚪 تسجيل الخروج
+
+                </a>
+
+            </div>      
+            
+        </section>
+
+    </main>
+
+
+    <footer class="profile-footer">
+
+        <p>
+
+            © 2026 مستر إسلام زكي - جميع الحقوق محفوظة
+
+        </p>
+
+    </footer>
+
+</body>
+
+</html>            

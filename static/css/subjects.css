@@ -1,0 +1,1014 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+
+    font-family: 'Cairo', sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 80% 10%,
+            rgba(255, 101, 0, 0.14),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 10% 80%,
+            rgba(255, 101, 0, 0.08),
+            transparent 30%
+        ),
+        #05070b;
+
+    color: #ffffff;
+
+    overflow-x: hidden;
+}
+
+
+/* =========================================
+   BACKGROUND GLOW
+========================================= */
+
+.background-glow {
+    position: fixed;
+
+    width: 420px;
+    height: 420px;
+
+    border-radius: 50%;
+
+    background: #ff6500;
+
+    filter: blur(150px);
+
+    opacity: 0.08;
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+.glow-one {
+    top: -180px;
+    right: -120px;
+
+    animation:
+        glowMove 9s ease-in-out infinite;
+}
+
+.glow-two {
+    bottom: -180px;
+    left: -120px;
+
+    animation:
+        glowMove 11s ease-in-out infinite reverse;
+}
+
+@keyframes glowMove {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(50px, -30px);
+    }
+
+}
+
+
+/* =========================================
+   PARTICLES
+========================================= */
+
+.particles {
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+.particles span {
+    position: absolute;
+
+    width: 4px;
+    height: 4px;
+
+    border-radius: 50%;
+
+    background: #ff7620;
+
+    box-shadow:
+        0 0 14px rgba(255, 118, 32, 0.8);
+
+    animation:
+        particleFloat 8s linear infinite;
+}
+
+.particles span:nth-child(1) {
+    top: 10%;
+    left: 10%;
+}
+
+.particles span:nth-child(2) {
+    top: 20%;
+    left: 80%;
+
+    animation-delay: 1s;
+}
+
+.particles span:nth-child(3) {
+    top: 70%;
+    left: 20%;
+
+    animation-delay: 2s;
+}
+
+.particles span:nth-child(4) {
+    top: 80%;
+    left: 75%;
+
+    animation-delay: 3s;
+}
+
+.particles span:nth-child(5) {
+    top: 55%;
+    left: 50%;
+
+    animation-delay: 4s;
+}
+
+.particles span:nth-child(6) {
+    top: 18%;
+    left: 55%;
+
+    animation-delay: 5s;
+}
+
+.particles span:nth-child(7) {
+    top: 90%;
+    left: 35%;
+
+    animation-delay: 2.5s;
+}
+
+.particles span:nth-child(8) {
+    top: 40%;
+    left: 92%;
+
+    animation-delay: 1.5s;
+}
+
+@keyframes particleFloat {
+
+    0% {
+        transform:
+            translateY(40px)
+            scale(0.6);
+
+        opacity: 0;
+    }
+
+    30% {
+        opacity: 0.7;
+    }
+
+    70% {
+        opacity: 0.4;
+    }
+
+    100% {
+        transform:
+            translateY(-120px)
+            scale(1.2);
+
+        opacity: 0;
+    }
+
+}
+
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.navbar {
+    position: relative;
+
+    z-index: 5;
+
+    padding: 25px 50px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+}
+
+
+/* =========================================
+   BACK BUTTON
+========================================= */
+
+.back-button {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    padding: 12px 22px;
+
+    border-radius: 14px;
+
+    background:
+        rgba(255, 255, 255, 0.05);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.09);
+
+    backdrop-filter: blur(15px);
+
+    transition: 0.3s ease;
+}
+
+.back-button:hover {
+    background: #ff6500;
+
+    border-color: #ff6500;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 10px 30px rgba(255, 101, 0, 0.25);
+}
+
+
+/* =========================================
+   SCIENCE ICONS
+========================================= */
+
+.science-icons {
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    direction: ltr;
+}
+
+.science-icon {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 28px;
+
+    filter:
+        drop-shadow(
+            0 0 10px
+            rgba(255, 101, 0, 0.25)
+        );
+
+    animation:
+        scienceFloat 4s ease-in-out infinite;
+}
+
+.chromosome {
+    font-size: 32px;
+
+    animation-delay: 0s;
+}
+
+.planet {
+    font-size: 30px;
+
+    animation-delay: 0.8s;
+}
+
+.atom {
+    font-size: 28px;
+
+    animation-delay: 1.5s;
+}
+
+.star {
+    color: #ff7620;
+
+    font-size: 25px;
+
+    animation:
+        starPulse 2.5s ease-in-out infinite;
+}
+
+.star-two {
+    color: #ffffff;
+
+    font-size: 17px;
+
+    animation-delay: 1s;
+}
+
+@keyframes scienceFloat {
+
+    0%,
+    100% {
+        transform:
+            translateY(0)
+            rotate(0deg);
+    }
+
+    50% {
+        transform:
+            translateY(-8px)
+            rotate(4deg);
+    }
+
+}
+
+@keyframes starPulse {
+
+    0%,
+    100% {
+        transform: scale(0.8);
+
+        opacity: 0.35;
+    }
+
+    50% {
+        transform: scale(1.25);
+
+        opacity: 1;
+    }
+
+}
+
+
+/* =========================================
+   PAGE
+========================================= */
+
+.subjects-page {
+    position: relative;
+
+    z-index: 3;
+
+    width: min(1200px, 92%);
+
+    margin: auto;
+
+    padding: 35px 0 80px;
+}
+
+
+/* =========================================
+   TITLE
+========================================= */
+
+.page-title {
+    text-align: center;
+
+    margin-bottom: 55px;
+}
+
+.page-title > span {
+    display: inline-block;
+
+    color: #ff9145;
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 12px;
+}
+
+.page-title h1 {
+    font-size: clamp(38px, 5vw, 62px);
+
+    font-weight: 900;
+
+    line-height: 1.2;
+
+    margin-bottom: 15px;
+}
+
+.page-title h1 b {
+    color: #ff6500;
+}
+
+.page-title p {
+    color: #9ca3af;
+
+    font-size: 17px;
+}
+
+/* =========================================
+   SUBJECTS GRID
+========================================= */
+
+.subjects-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 25px;
+}
+
+
+/* =========================================
+   SUBJECT CARD
+========================================= */
+
+.subject-card {
+    position: relative;
+
+    overflow: hidden;
+
+    min-height: 310px;
+
+    padding: 35px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    justify-content: flex-start;
+
+    border-radius: 28px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(25, 28, 36, 0.94),
+            rgba(8, 10, 14, 0.94)
+        );
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.08);
+
+    backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 25px 70px
+        rgba(0, 0, 0, 0.35);
+
+    transition:
+        transform 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+
+/* =========================================
+   CARD GLOW
+========================================= */
+
+.subject-card::before {
+    content: "";
+
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    top: -100px;
+    left: -80px;
+
+    border-radius: 50%;
+
+    background: #ff6500;
+
+    filter: blur(80px);
+
+    opacity: 0.08;
+
+    transition: 0.4s ease;
+
+    pointer-events: none;
+}
+
+
+.subject-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 150px;
+    height: 150px;
+
+    bottom: -100px;
+    right: -70px;
+
+    border-radius: 50%;
+
+    background: #ff6500;
+
+    filter: blur(80px);
+
+    opacity: 0.05;
+
+    transition: 0.4s ease;
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   CARD HOVER
+========================================= */
+
+.subject-card:hover {
+    transform:
+        translateY(-10px);
+
+    border-color:
+        rgba(255, 101, 0, 0.45);
+
+    box-shadow:
+        0 30px 80px
+        rgba(0, 0, 0, 0.5),
+
+        0 0 40px
+        rgba(255, 101, 0, 0.08);
+}
+
+
+.subject-card:hover::before {
+    opacity: 0.18;
+
+    transform: scale(1.4);
+}
+
+
+.subject-card:hover::after {
+    opacity: 0.12;
+
+    transform: scale(1.3);
+}
+
+
+/* =========================================
+   SUBJECT ICON
+========================================= */
+
+.subject-icon {
+    position: relative;
+
+    z-index: 2;
+
+    width: 75px;
+    height: 75px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 22px;
+
+    font-size: 36px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 101, 0, 0.16),
+            rgba(255, 255, 255, 0.04)
+        );
+
+    border:
+        1px solid
+        rgba(255, 120, 30, 0.18);
+
+    box-shadow:
+        0 12px 30px
+        rgba(0, 0, 0, 0.25);
+
+    margin-bottom: 25px;
+
+    transition: 0.4s ease;
+}
+
+
+.subject-card:hover .subject-icon {
+    transform:
+        translateY(-5px)
+        rotate(-4deg);
+
+    box-shadow:
+        0 15px 35px
+        rgba(255, 101, 0, 0.18);
+}
+
+
+/* =========================================
+   SUBJECT TITLE
+========================================= */
+
+.subject-card h2 {
+    position: relative;
+
+    z-index: 2;
+
+    font-size: 28px;
+
+    font-weight: 900;
+
+    margin-bottom: 12px;
+
+    color: #ffffff;
+}
+
+
+/* =========================================
+   SUBJECT DESCRIPTION
+========================================= */
+
+.subject-card p {
+    position: relative;
+
+    z-index: 2;
+
+    color: #a7adb8;
+
+    font-size: 15px;
+
+    line-height: 2;
+
+    max-width: 500px;
+
+    margin-bottom: 25px;
+}
+
+
+/* =========================================
+   SUBJECT BUTTON
+========================================= */
+
+.subject-card a {
+    position: relative;
+
+    z-index: 3;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin-top: auto;
+
+    padding: 12px 22px;
+
+    border-radius: 13px;
+
+    text-decoration: none;
+
+    color: #ffffff;
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff9145,
+            #ff5b00
+        );
+
+    box-shadow:
+        0 10px 25px
+        rgba(255, 91, 0, 0.18);
+
+    transition: 0.3s ease;
+}
+
+
+.subject-card a:hover {
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 15px 35px
+        rgba(255, 91, 0, 0.32);
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.subjects-footer {
+    position: relative;
+
+    z-index: 3;
+
+    text-align: center;
+
+    padding: 35px 20px 30px;
+
+    border-top:
+        1px solid
+        rgba(255, 255, 255, 0.06);
+
+    background:
+        rgba(5, 7, 11, 0.5);
+
+    color: #8d929c;
+}
+
+
+.subjects-footer h3 {
+    color: #ffffff;
+
+    font-size: 20px;
+
+    font-weight: 900;
+
+    margin-bottom: 8px;
+}
+
+
+.subjects-footer p {
+    color: #777d88;
+
+    font-size: 13px;
+
+    margin-bottom: 10px;
+}
+
+
+.subjects-footer small {
+    color: #555a63;
+
+    font-size: 11px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 850px) {
+
+    .navbar {
+        padding: 20px 25px;
+    }
+
+    .subjects-page {
+        width: min(92%, 650px);
+
+        padding-top: 25px;
+    }
+
+    .subjects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .subject-card {
+        min-height: 290px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 520px) {
+
+    .navbar {
+        padding: 18px 15px;
+    }
+
+
+    .back-button {
+        width: 100%;
+
+        justify-content: center;
+
+        font-size: 13px;
+    }
+
+
+    .science-icons {
+        gap: 9px;
+    }
+
+
+    .science-icon {
+        font-size: 20px;
+    }
+
+
+    .chromosome {
+        font-size: 24px;
+    }
+
+
+    .planet {
+        font-size: 23px;
+    }
+
+
+    .atom {
+        font-size: 21px;
+    }
+
+
+    .star {
+        font-size: 19px;
+    }
+
+
+    .star-two {
+        font-size: 13px;
+    }
+
+
+    .subjects-page {
+        width: 92%;
+
+        padding-top: 20px;
+
+        padding-bottom: 55px;
+    }
+
+
+    .page-title {
+        margin-bottom: 35px;
+    }
+
+
+    .page-title > span {
+        font-size: 10px;
+
+        letter-spacing: 1.5px;
+    }
+
+
+    .page-title h1 {
+        font-size: 34px;
+    }
+
+
+    .page-title p {
+        font-size: 14px;
+    }
+
+
+    .subject-card {
+        min-height: auto;
+
+        padding: 25px;
+
+        border-radius: 23px;
+    }
+
+
+    .subject-icon {
+        width: 65px;
+        height: 65px;
+
+        font-size: 30px;
+
+        border-radius: 18px;
+
+        margin-bottom: 20px;
+    }
+
+
+    .subject-card h2 {
+        font-size: 24px;
+    }
+
+
+    .subject-card p {
+        font-size: 13px;
+
+        line-height: 1.9;
+    }
+
+
+    .subject-card a {
+        width: 100%;
+
+        padding: 13px 18px;
+    }
+
+
+    .subjects-footer {
+        padding: 28px 15px;
+    }
+
+}
+
+
+/* =========================================
+   VERY SMALL SCREENS
+========================================= */
+
+@media (max-width: 360px) {
+
+    .navbar {
+        padding: 15px 10px;
+    }
+
+
+    .science-icons {
+        gap: 5px;
+    }
+
+
+    .science-icon {
+        font-size: 17px;
+    }
+
+
+    .chromosome {
+        font-size: 20px;
+    }
+
+
+    .planet {
+        font-size: 19px;
+    }
+
+
+    .atom {
+        font-size: 18px;
+    }
+
+
+    .star {
+        font-size: 16px;
+    }
+
+
+    .subjects-page {
+        width: 94%;
+    }
+
+
+    .page-title h1 {
+        font-size: 29px;
+    }
+
+
+    .subject-card {
+        padding: 21px;
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+
+        scroll-behavior: auto !important;
+
+    }
+
+}

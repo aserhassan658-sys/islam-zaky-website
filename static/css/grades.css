@@ -1,0 +1,461 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;900&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    min-height:100%;
+    font-family:'Cairo',sans-serif;
+    background:#05070b;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+body{
+    background:
+    radial-gradient(circle at top right,
+    rgba(255,110,20,.12),
+    transparent 30%),
+
+    radial-gradient(circle at bottom left,
+    rgba(255,110,20,.08),
+    transparent 35%),
+
+    #05070b;
+}
+
+/* ==========================
+   NAVBAR
+========================== */
+
+.navbar{
+
+    width:100%;
+
+    padding:20px 8%;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    position:sticky;
+
+    top:0;
+
+    backdrop-filter:blur(20px);
+
+    background:rgba(5,7,11,.75);
+
+    border-bottom:1px solid rgba(255,255,255,.05);
+
+    z-index:1000;
+}
+
+.logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+}
+
+.logo img{
+
+    width:60px;
+
+    height:60px;
+
+    border-radius:16px;
+
+    background:#fff;
+
+    padding:6px;
+}
+
+.logo h2{
+
+    font-size:22px;
+
+    font-weight:900;
+}
+
+.logo span{
+
+    color:#ff7b1d;
+
+    font-size:11px;
+
+    letter-spacing:2px;
+}
+
+.back-button{
+
+    color:#fff;
+
+    text-decoration:none;
+
+    padding:12px 22px;
+
+    border-radius:14px;
+
+    background:linear-gradient(135deg,#ff8c32,#ff5f00);
+
+    transition:.3s;
+}
+
+.back-button:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 12px 30px rgba(255,100,0,.35);
+}
+
+/* ==========================
+   HERO
+========================== */
+
+.hero{
+
+    text-align:center;
+
+    padding:90px 20px 60px;
+}
+
+.badge{
+
+    display:inline-block;
+
+    padding:10px 20px;
+
+    border-radius:30px;
+
+    background:rgba(255,120,20,.1);
+
+    color:#ff8d3c;
+
+    margin-bottom:20px;
+}
+
+.hero h1{
+
+    font-size:48px;
+
+    font-weight:900;
+
+    margin-bottom:15px;
+}
+
+.hero p{
+
+    max-width:650px;
+
+    margin:auto;
+
+    color:#9ea3ad;
+
+    line-height:2;
+}
+
+/* ==========================
+   GRADES
+========================== */
+
+.grades-container{
+
+    width:min(1200px,92%);
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(280px,1fr));
+
+    gap:30px;
+
+    padding-bottom:80px;
+}
+
+.grade-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+    text-decoration:none;
+
+    color:white;
+
+    padding:35px;
+
+    border-radius:28px;
+
+    background:
+
+    linear-gradient(
+    145deg,
+    rgba(22,24,31,.92),
+    rgba(10,12,18,.92));
+
+    border:
+    1px solid rgba(255,255,255,.05);
+
+    backdrop-filter:blur(20px);
+
+    transition:.35s;
+
+    box-shadow:
+    0 20px 50px rgba(0,0,0,.35);
+}
+
+.grade-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+    linear-gradient(
+    135deg,
+    rgba(255,120,20,.10),
+    transparent 60%);
+
+    opacity:0;
+
+    transition:.35s;
+}
+
+.grade-card:hover{
+
+    transform:
+    translateY(-10px);
+
+    border-color:
+    rgba(255,120,20,.35);
+
+    box-shadow:
+
+    0 25px 60px
+    rgba(255,120,20,.18);
+}
+
+.grade-card:hover::before{
+
+    opacity:1;
+}
+
+.grade-card .icon{
+
+    width:78px;
+
+    height:78px;
+
+    border-radius:22px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:34px;
+
+    margin-bottom:25px;
+
+    background:
+
+    linear-gradient(
+    135deg,
+    #ff9b45,
+    #ff5c00);
+
+    box-shadow:
+    0 10px 30px
+    rgba(255,100,0,.25);
+}
+
+.grade-card h2{
+
+    font-size:28px;
+
+    font-weight:900;
+
+    margin-bottom:12px;
+}
+
+.grade-card p{
+
+    color:#aeb4bf;
+
+    line-height:1.9;
+
+    font-size:15px;
+}
+
+/* ==========================
+   FOOTER
+========================== */
+
+footer{
+
+    margin-top:80px;
+
+    padding:45px 20px;
+
+    text-align:center;
+
+    border-top:1px solid rgba(255,255,255,.05);
+
+    background:rgba(8,10,15,.9);
+}
+
+footer h3{
+
+    font-size:24px;
+
+    font-weight:900;
+
+    margin-bottom:12px;
+}
+
+footer p{
+
+    color:#8f96a3;
+
+    margin-bottom:12px;
+}
+
+footer small{
+
+    color:#666;
+}
+
+
+/* ==========================
+   ANIMATIONS
+========================== */
+
+.grade-card{
+
+    animation:
+    cardAppear .8s ease forwards;
+}
+
+.grade-card:nth-child(2){
+
+    animation-delay:.15s;
+}
+
+.grade-card:nth-child(3){
+
+    animation-delay:.30s;
+}
+
+@keyframes cardAppear{
+
+    from{
+
+        opacity:0;
+
+        transform:
+        translateY(40px)
+        scale(.96);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+        translateY(0)
+        scale(1);
+    }
+}
+
+
+/* ==========================
+   MOBILE
+========================== */
+
+@media(max-width:900px){
+
+    .hero h1{
+
+        font-size:36px;
+    }
+
+    .grades-container{
+
+        grid-template-columns:1fr;
+
+        gap:22px;
+    }
+
+    .navbar{
+
+        padding:18px 20px;
+    }
+
+    .logo h2{
+
+        font-size:18px;
+    }
+
+    .back-button{
+
+        padding:10px 16px;
+
+        font-size:14px;
+    }
+
+    .grade-card{
+
+        padding:28px;
+    }
+
+    .grade-card h2{
+
+        font-size:24px;
+    }
+}
+
+@media(max-width:500px){
+
+    .hero{
+
+        padding:70px 18px 40px;
+    }
+
+    .hero h1{
+
+        font-size:30px;
+    }
+
+    .hero p{
+
+        font-size:14px;
+    }
+
+    .grade-card .icon{
+
+        width:65px;
+
+        height:65px;
+
+        font-size:28px;
+    }
+
+    .grade-card{
+
+        border-radius:22px;
+    }
+}

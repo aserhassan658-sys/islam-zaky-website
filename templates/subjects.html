@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>المواد الدراسية | مستر إسلام زكي</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/subjects.css') }}">
+
+</head>
+
+
+<body>
+
+    <!-- =========================================
+         BACKGROUND
+    ========================================== -->
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+
+    <!-- =========================================
+         NAVBAR
+    ========================================== -->
+
+    <header class="navbar">
+
+        <a href="{{ url_for('home') }}"
+           class="back-button">
+
+            ← الرئيسية
+
+        </a>
+
+
+        <!-- SCIENCE DECORATION -->
+
+        <div class="science-icons">
+
+            <span class="science-icon chromosome">
+                🧬
+            </span>
+
+            <span class="science-icon planet">
+                🪐
+            </span>
+
+            <span class="science-icon atom">
+                ⚛️
+            </span>
+
+            <span class="science-icon star">
+                ✦
+            </span>
+
+            <span class="science-icon star star-two">
+                ✧
+            </span>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================================
+         PAGE
+    ========================================== -->
+
+    <main class="subjects-page">
+
+
+        <!-- =====================================
+             TITLE
+        ====================================== -->
+
+        <section class="page-title">
+
+            <span>
+                DISCOVER
+            </span>
+
+
+            <h1>
+
+                المواد
+
+                <b>
+                    الدراسية
+                </b>
+
+            </h1>
+
+
+            <p>
+
+                اختار المادة اللي عايز تبدأ فيها
+                رحلتك التعليمية.
+
+            </p>
+
+        </section>
+
+
+
+        <!-- =====================================
+             SUBJECTS
+        ====================================== -->
+
+        <section class="subjects-grid">
+
+
+            {% for subject in subjects %}
+
+
+            <article class="subject-card">
+
+
+                <!-- ICON -->
+
+                <div class="subject-icon">
+
+                    {{ subject.icon }}
+
+                </div>
+
+
+                <!-- NAME -->
+
+                <h2>
+
+                    {{ subject.name }}
+
+                </h2>
+
+
+                <!-- DESCRIPTION -->
+
+                <p>
+
+                    {{ subject.description }}
+
+                </p>
+
+
+                <!-- BUTTON -->
+
+                <a href="{{ url_for('subject', subject_name=subject.slug) }}">
+
+                    دخول المادة ←
+
+                </a>
+
+
+            </article>
+
+
+            {% endfor %}
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+
+    <footer class="subjects-footer">
+
+
+        <h3>
+
+            مستر إسلام زكي
+
+        </h3>
+
+
+        <p>
+
+            الأحياء • الجيولوجيا • العلوم المتكاملة • العلوم
+
+        </p>
+
+
+        <small>
+
+            © 2026 Islam Zaki. All Rights Reserved.
+
+        </small>
+
+
+    </footer>
+
+
+
+</body>
+
+</html>

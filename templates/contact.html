@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>تواصل معنا | مستر إسلام زكي</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/contact.css') }}">
+
+</head>
+
+
+<body>
+
+    <!-- BACKGROUND -->
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <a href="{{ url_for('home') }}"
+           class="back-button">
+
+            ← الرئيسية
+
+        </a>
+
+
+        <div class="science-icons">
+
+            <span>🧬</span>
+            <span>🪐</span>
+            <span>⚛️</span>
+            <span>✦</span>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- MAIN -->
+
+    <main class="contact-page">
+
+
+        <!-- TITLE -->
+
+        <section class="contact-title">
+
+            <span>
+                CONTACT
+            </span>
+
+            <h1>
+
+                تواصل
+                <b>معنا</b>
+
+            </h1>
+
+            <p>
+
+                عندك سؤال عن الاشتراك أو المواد؟
+                تواصل معنا وسنساعدك.
+
+            </p>
+
+        </section>
+
+
+
+        <!-- CONTACT CARDS -->
+
+        <section class="contact-grid">
+
+
+            <!-- PHONE -->
+
+            <article class="contact-card">
+
+                <div class="contact-icon">
+                    📞
+                </div>
+
+                <span>
+                    PHONE
+                </span>
+
+                <h2>
+                    اتصل بنا
+                </h2>
+
+                <p>
+                    تواصل معنا مباشرة لمعرفة
+                    تفاصيل الاشتراك.
+                </p>
+
+                <a href="tel:{{ phone }}">
+                    {{ phone }}
+                </a>
+
+            </article>
+
+
+
+            <!-- WHATSAPP -->
+
+            <article class="contact-card">
+
+                <div class="contact-icon">
+                    💬
+                </div>
+
+                <span>
+                    WHATSAPP
+                </span>
+
+                <h2>
+                    واتساب
+                </h2>
+
+                <p>
+                    ابعت لنا رسالة على واتساب
+                    وسنرد عليك.
+                </p>
+
+                <a
+                    href="https://wa.me/{{ whatsapp }}"
+                    target="_blank"
+                    rel="noopener">
+
+                    تواصل على واتساب ←
+
+                </a>
+
+            </article>
+
+
+
+            <!-- SUBSCRIBE -->
+
+            <article class="contact-card">
+
+                <div class="contact-icon">
+                    🎓
+                </div>
+
+                <span>
+                    SUBSCRIBE
+                </span>
+
+                <h2>
+                    الاشتراك
+                </h2>
+
+                <p>
+                    اسأل عن تفاصيل الاشتراك
+                    والمادة المناسبة ليك.
+                </p>
+
+                <a href="tel:{{ phone }}">
+
+                    اسأل عن الاشتراك ←
+
+                </a>
+
+            </article>
+
+
+        </section>
+
+
+
+        <!-- BOTTOM MESSAGE -->
+
+        <section class="contact-bottom">
+
+            <div class="bottom-icon">
+                🚀
+            </div>
+
+            <h2>
+
+                مستعد تبدأ
+                <b>رحلتك؟</b>
+
+            </h2>
+
+            <p>
+
+                اختار المادة والمرحلة المناسبة
+                وابدأ التعلم مع مستر إسلام زكي.
+
+            </p>
+
+            <a
+                href="{{ url_for('subjects') }}"
+                class="main-button">
+
+                📚 استكشف المواد
+
+            </a>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h3>
+            مستر إسلام زكي
+        </h3>
+
+        <p>
+            الأحياء • الجيولوجيا • العلوم المتكاملة • العلوم
+        </p>
+
+        <small>
+            © 2026 Islam Zaki. All Rights Reserved.
+        </small>
+
+    </footer>
+
+
+</body>
+
+</html>

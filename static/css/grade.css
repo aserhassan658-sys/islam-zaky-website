@@ -1,0 +1,398 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+
+    min-height:100%;
+
+    font-family:'Cairo',sans-serif;
+
+    background:#05070b;
+
+    color:#fff;
+
+    overflow-x:hidden;
+}
+
+body{
+
+    background:
+
+    radial-gradient(circle at top right,
+    rgba(255,110,20,.12),
+    transparent 30%),
+
+    radial-gradient(circle at bottom left,
+    rgba(255,110,20,.08),
+    transparent 35%),
+
+    #05070b;
+}
+
+
+/* ======================
+NAVBAR
+====================== */
+
+.navbar{
+
+    width:100%;
+
+    padding:20px 8%;
+
+    display:flex;
+
+    justify-content:flex-start;
+
+    backdrop-filter:blur(20px);
+
+    background:rgba(5,7,11,.8);
+
+    border-bottom:1px solid rgba(255,255,255,.05);
+}
+
+.back-button{
+
+    text-decoration:none;
+
+    color:white;
+
+    padding:12px 22px;
+
+    border-radius:14px;
+
+    background:linear-gradient(135deg,#ff9a45,#ff5f00);
+
+    transition:.3s;
+}
+
+.back-button:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 15px 35px rgba(255,90,0,.25);
+}
+
+
+/* ======================
+HERO
+====================== */
+
+.hero{
+
+    text-align:center;
+
+    padding:90px 20px 60px;
+}
+
+.badge{
+
+    display:inline-block;
+
+    padding:10px 22px;
+
+    border-radius:30px;
+
+    background:rgba(255,120,20,.1);
+
+    color:#ff8d3c;
+
+    margin-bottom:20px;
+}
+
+.hero h1{
+
+    font-size:46px;
+
+    font-weight:900;
+
+    margin-bottom:15px;
+}
+
+.hero p{
+
+    color:#a8aebb;
+
+    max-width:650px;
+
+    margin:auto;
+
+    line-height:2;
+}
+
+/* ======================
+CONTACT CARDS
+====================== */
+
+.contact-container{
+
+    width:min(1100px,92%);
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(320px,1fr));
+
+    gap:35px;
+
+    padding-bottom:80px;
+}
+
+.contact-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+    text-decoration:none;
+
+    color:#fff;
+
+    padding:40px;
+
+    border-radius:28px;
+
+    background:
+
+    linear-gradient(
+    145deg,
+    rgba(22,24,31,.92),
+    rgba(10,12,18,.92));
+
+    border:
+    1px solid rgba(255,255,255,.05);
+
+    backdrop-filter:blur(20px);
+
+    transition:.35s;
+
+    box-shadow:
+    0 20px 50px rgba(0,0,0,.35);
+
+    text-align:center;
+}
+
+.contact-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+    linear-gradient(
+    135deg,
+    rgba(255,120,20,.12),
+    transparent 60%);
+
+    opacity:0;
+
+    transition:.35s;
+}
+
+.contact-card:hover{
+
+    transform:translateY(-10px);
+
+    border-color:
+    rgba(255,120,20,.35);
+
+    box-shadow:
+    0 25px 60px rgba(255,120,20,.20);
+}
+
+.contact-card:hover::before{
+
+    opacity:1;
+}
+
+.contact-card .icon{
+
+    width:85px;
+
+    height:85px;
+
+    margin:auto;
+
+    margin-bottom:25px;
+
+    border-radius:24px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:40px;
+
+    background:
+    linear-gradient(135deg,#ff9b45,#ff5c00);
+
+    box-shadow:
+    0 12px 35px rgba(255,90,0,.28);
+}
+
+.contact-card h2{
+
+    font-size:28px;
+
+    font-weight:900;
+
+    margin-bottom:12px;
+}
+
+.contact-card p{
+
+    font-size:18px;
+
+    color:#bfc4ce;
+}
+
+/* ======================
+FOOTER
+====================== */
+
+footer{
+
+    margin-top:80px;
+
+    padding:45px 20px;
+
+    text-align:center;
+
+    border-top:1px solid rgba(255,255,255,.05);
+
+    background:rgba(8,10,15,.9);
+}
+
+.footer-content h3{
+
+    font-size:24px;
+
+    font-weight:900;
+
+    margin-bottom:10px;
+}
+
+.footer-content p{
+
+    color:#9aa0aa;
+
+    margin-bottom:10px;
+}
+
+.footer-content small{
+
+    color:#666;
+}
+
+
+/* ======================
+ANIMATION
+====================== */
+
+.contact-card{
+
+    animation:
+    cardAppear .8s ease forwards;
+}
+
+.contact-card:nth-child(2){
+
+    animation-delay:.15s;
+}
+
+@keyframes cardAppear{
+
+    from{
+
+        opacity:0;
+
+        transform:
+        translateY(40px)
+        scale(.96);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+        translateY(0)
+        scale(1);
+    }
+}
+
+
+/* ======================
+MOBILE
+====================== */
+
+@media(max-width:900px){
+
+    .hero h1{
+
+        font-size:36px;
+    }
+
+    .contact-container{
+
+        grid-template-columns:1fr;
+
+        gap:25px;
+    }
+
+    .contact-card{
+
+        padding:30px;
+    }
+
+    .contact-card h2{
+
+        font-size:24px;
+    }
+}
+
+@media(max-width:500px){
+
+    .hero{
+
+        padding:70px 18px 40px;
+    }
+
+    .hero h1{
+
+        font-size:30px;
+    }
+
+    .hero p{
+
+        font-size:14px;
+    }
+
+    .contact-card .icon{
+
+        width:70px;
+
+        height:70px;
+
+        font-size:32px;
+    }
+
+    .back-button{
+
+        padding:10px 16px;
+
+        font-size:14px;
+    }
+}

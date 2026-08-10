@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>مستر إسلام زكي | منصة العلوم</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+    <canvas id="particles"></canvas>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <div class="logo-area">
+
+            <div class="logo-wrapper">
+
+                <img
+                    src="{{ url_for('static', filename='images/logo.png') }}"
+                    alt="لوجو مستر إسلام زكي">
+
+            </div>
+
+            <div class="logo-text">
+
+                <h2>مستر إسلام زكي</h2>
+
+                <span>Science Education</span>
+
+            </div>
+
+        </div>
+
+
+        <nav>
+
+            <a href="#home">الرئيسية</a>
+
+            <a href="#levels">المراحل</a>
+
+            <a href="{{ url_for('subjects') }}">
+                المواد
+            </a>
+
+            <a href="#about">
+                عن المستر
+            </a>
+
+            <a href="{{ url_for('profile') }}">
+                حسابي
+            </a>
+
+        </nav>
+
+
+        <div class="nav-actions">
+
+            <a href="{{ url_for('subjects') }}"
+               class="nav-button">
+
+                ابدأ الآن
+
+            </a>
+
+            <a href="{{ url_for('logout') }}"
+               class="logout-button">
+
+                تسجيل الخروج
+
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <main id="home">
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="badge">
+
+                    ✦ منصة مستر إسلام زكي التعليمية
+
+                </div>
+
+                <h1>
+
+                    افهم العلوم...
+
+                    <span>مش تحفظها.</span>
+
+                </h1>
+
+                <p>
+
+                    رحلة تعليمية مختلفة في الأحياء
+                    والجيولوجيا والعلوم المتكاملة،
+                    بطريقة حديثة تساعدك تفهم
+                    قبل ما تحفظ.
+
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#levels"
+                       class="primary-button">
+
+                        🚀 ابدأ رحلتك
+
+                    </a>
+
+                    <a href="{{ url_for('subjects') }}"
+                       class="secondary-button">
+
+                        اكتشف المواد
+
+                    </a>
+
+                </div>
+
+                <div class="stats">
+
+                    <div>
+
+                        <strong>100%</strong>
+
+                        <span>
+                            فهم قبل الحفظ
+                        </span>
+
+                    </div>
+
+                    <div>
+
+                        <strong>∞</strong>
+
+                        <span>
+                            تطوير مستمر
+                        </span>
+
+                    </div>
+
+                    <div>
+
+                        <strong>🎓</strong>
+
+                        <span>
+                            تعليم احترافي
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="science-visual">
+
+                <div class="glow"></div>
+
+                <div class="orbit orbit-one">
+
+                    <div class="orbital-dot"></div>
+
+                </div>
+
+                <div class="orbit orbit-two">
+
+                    <div class="orbital-dot"></div>
+
+                </div>
+
+                <div class="science-core">
+
+                    <div class="core-symbol">
+
+                        🧬
+
+                    </div>
+
+                </div>
+
+                <div class="floating-card card-one">
+
+                    🔬 Biology
+
+                </div>
+
+                <div class="floating-card card-two">
+
+                    🪨 Geology
+
+                </div>
+
+                <div class="floating-card card-three">
+
+                    ⚗ Science
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- LEVELS -->
+<section class="section" id="levels">
+
+    <div class="section-title">
+
+        <span>YOUR JOURNEY</span>
+
+        <h2>
+            اختار <b>مرحلتك</b>
+        </h2>
+
+        <p>
+            اختر المرحلة الدراسية الخاصة بك وابدأ التعلم.
+        </p>
+
+    </div>
+
+    <div class="level-grid">
+
+        <a href="{{ url_for('grades', level='secondary') }}"
+           class="level-card">
+
+            <div class="card-icon">🎓</div>
+
+            <span class="small-title">
+                HIGH SCHOOL
+            </span>
+
+            <h3>
+                المرحلة الثانوية
+            </h3>
+
+            <p>
+                أولى ثانوي - ثانية ثانوي - ثالثة ثانوي
+            </p>
+
+            <span>
+                استكشف المرحلة →
+            </span>
+
+        </a>
+
+
+        <a href="{{ url_for('grades', level='prep') }}"
+           class="level-card">
+
+            <div class="card-icon">📚</div>
+
+            <span class="small-title">
+                MIDDLE SCHOOL
+            </span>
+
+            <h3>
+                المرحلة الإعدادية
+            </h3>
+
+            <p>
+                أولى إعدادي - ثانية إعدادي - ثالثة إعدادي
+            </p>
+
+            <span>
+                استكشف المرحلة →
+            </span>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- SUBJECTS -->
+
+<section class="section subjects-section" id="subjects">
+
+    <div class="section-title">
+
+        <span>DISCOVER</span>
+
+        <h2>
+            موادك <b>التعليمية</b>
+        </h2>
+
+    </div>
+
+    <div class="subject-grid">
+
+        <div class="subject-card">
+            <div>🧬</div>
+            <h3>الأحياء</h3>
+            <p>شرح مبسط وأسئلة وتدريبات.</p>
+        </div>
+
+        <div class="subject-card">
+            <div>🪨</div>
+            <h3>الجيولوجيا</h3>
+            <p>شرح كامل بطريقة سهلة.</p>
+        </div>
+
+        <div class="subject-card">
+            <div>⚗️</div>
+            <h3>العلوم المتكاملة</h3>
+            <p>ربط جميع الأفكار معًا.</p>
+        </div>
+
+        <div class="subject-card">
+            <div>🔬</div>
+            <h3>العلوم</h3>
+            <p>أساس قوي لطلاب الإعدادي.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="section about-section" id="about">
+
+    <div class="about-content">
+
+        <span>WHY ISLAM ZAKI?</span>
+
+        <h2>
+
+            التعلم مع
+            <b>مستر إسلام زكي</b>
+
+        </h2>
+
+        <p>
+
+            هدفنا إن الطالب يفهم المعلومة،
+            ويطبقها بسهولة،
+            ويحقق أعلى الدرجات.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+
+<section class="cta">
+
+    <div class="cta-glow"></div>
+
+    <span>READY?</span>
+
+    <h2>
+
+        ابدأ رحلتك
+        <b>الآن</b>
+
+    </h2>
+
+    <p>
+
+        تعلم بطريقة مختلفة مع مستر إسلام زكي.
+
+    </p>
+
+    <a href="{{ url_for('subjects') }}"
+       class="primary-button">
+
+        🚀 ابدأ الآن
+
+    </a>
+
+</section>
+
+</main>
+
+
+<footer>
+
+    <h3>
+        مستر إسلام زكي
+    </h3>
+
+    <p>
+        الأحياء • الجيولوجيا • العلوم المتكاملة • العلوم
+    </p>
+
+    <small>
+
+        © 2026 جميع الحقوق محفوظة.
+
+    </small>
+
+</footer>
+
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>

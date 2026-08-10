@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {{ subject.name }} | مستر إسلام زكي
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/subject.css') }}">
+
+</head>
+
+
+<body>
+
+    <!-- BACKGROUND -->
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <a href="{{ url_for('subjects') }}"
+           class="back-button">
+
+            ← المواد الدراسية
+
+        </a>
+
+
+        <div class="science-icons">
+
+            <span class="science-icon chromosome">
+                🧬
+            </span>
+
+            <span class="science-icon planet">
+                🪐
+            </span>
+
+            <span class="science-icon atom">
+                ⚛️
+            </span>
+
+            <span class="science-icon star">
+                ✦
+            </span>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- MAIN -->
+
+    <main class="subject-page">
+
+
+        <!-- HERO -->
+
+        <section class="subject-hero">
+
+
+            <div class="subject-hero-icon">
+
+                {{ subject.icon }}
+
+            </div>
+
+
+            <span class="subject-label">
+                SCIENCE SUBJECT
+            </span>
+
+
+            <h1>
+
+                {{ subject.name }}
+
+            </h1>
+
+
+            <p>
+
+                {{ subject.description }}
+
+            </p>
+
+
+        </section>
+
+
+
+        <!-- UNITS -->
+
+        <section class="units-section">
+
+
+            <div class="section-heading">
+
+                <span>
+                    YOUR LESSONS
+                </span>
+
+                <h2>
+
+                    وحدات
+                    <b>
+                        المادة
+                    </b>
+
+                </h2>
+
+                <p>
+
+                    اختار الوحدة اللي عايز تبدأ دراستها.
+
+                </p>
+
+            </div>
+
+
+
+            <div class="units-grid">
+
+
+                {% for unit in subject.units %}
+
+
+                <article class="unit-card">
+
+
+                    <div class="unit-number">
+
+                        {{ "%02d"|format(loop.index) }}
+
+                    </div>
+
+
+                    <div class="unit-content">
+
+                        <h3>
+
+                            {{ unit }}
+
+                        </h3>
+
+                        <p>
+
+                            ابدأ رحلة التعلم وافهم
+                            الدرس بطريقة بسيطة.
+
+                        </p>
+
+                    </div>
+
+
+                    <a href="#"
+                       class="unit-button">
+
+                        ابدأ الوحدة
+                        ←
+
+                    </a>
+
+
+                </article>
+
+
+                {% endfor %}
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- CONTACT -->
+
+        <section class="subject-contact">
+
+
+            <div>
+
+                <span>
+                    NEED HELP?
+                </span>
+
+                <h2>
+
+                    عايز تعرف
+                    <b>
+                        أكتر؟
+                    </b>
+
+                </h2>
+
+                <p>
+
+                    تواصل مع مستر إسلام زكي
+                    لمعرفة تفاصيل الاشتراك والدروس.
+
+                </p>
+
+            </div>
+
+
+            <a href="{{ url_for('contact') }}">
+
+                تواصل معنا
+
+                ←
+
+            </a>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- FOOTER -->
+
+    <footer class="subject-footer">
+
+        <h3>
+            مستر إسلام زكي
+        </h3>
+
+        <p>
+            الأحياء • الجيولوجيا • العلوم المتكاملة • العلوم
+        </p>
+
+        <small>
+            © 2026 Islam Zaki. All Rights Reserved.
+        </small>
+
+    </footer>
+
+
+</body>
+
+</html>
+
+<!-- =========================================
+     EXTRA SUBJECT INFO
+========================================= -->
+
+<section class="subject-info">
+
+    <div class="info-card">
+
+        <div class="info-icon">
+            📚
+        </div>
+
+        <div>
+
+            <span>
+                LEARNING
+            </span>
+
+            <h3>
+                اتعلم بطريقة مختلفة
+            </h3>
+
+            <p>
+                مش هدفنا إنك تحفظ المعلومة،
+                هدفنا إنك تفهمها وتعرف تستخدمها.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="info-card">
+
+        <div class="info-icon">
+            🧠
+        </div>
+
+        <div>
+
+            <span>
+                UNDERSTANDING
+            </span>
+
+            <h3>
+                فهم قبل الحفظ
+            </h3>
+
+            <p>
+                كل وحدة متقسمة بشكل منظم
+                عشان تقدر تمشي في المادة خطوة بخطوة.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="info-card">
+
+        <div class="info-icon">
+            🎯
+        </div>
+
+        <div>
+
+            <span>
+                PRACTICE
+            </span>
+
+            <h3>
+                تطبيق واختبار
+            </h3>
+
+            <p>
+                بعد التعلم تقدر تنتقل للأسئلة
+                والتطبيقات الخاصة بالمادة.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================
+     SUBSCRIBE CTA
+========================================= -->
+
+<section class="subscribe-section">
+
+    <div class="subscribe-decoration">
+
+        <span>🧬</span>
+        <span>✦</span>
+        <span>⚛️</span>
+        <span>🪐</span>
+
+    </div>
+
+
+    <div class="subscribe-content">
+
+        <span class="subscribe-label">
+            READY TO START?
+        </span>
+
+        <h2>
+
+            مستعد تبدأ
+            <b>
+                المادة؟
+            </b>
+
+        </h2>
+
+        <p>
+
+            لو عايز تعرف تفاصيل الاشتراك
+            أو تحتاج مساعدة، تواصل معنا.
+
+        </p>
+
+
+        <div class="subscribe-buttons">
+
+            <a href="{{ url_for('contact') }}"
+               class="primary-button">
+
+                📞 تواصل للاشتراك
+
+            </a>
+
+
+            <a href="{{ url_for('subjects') }}"
+               class="secondary-button">
+
+                ← كل المواد
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================
+     SUBJECT STATS
+========================================= -->
+
+<section class="subject-stats">
+
+    <div class="stat-box">
+
+        <strong>
+            {{ subject.units|length }}
+        </strong>
+
+        <span>
+            وحدات تعليمية
+        </span>
+
+    </div>
+
+
+    <div class="stat-box">
+
+        <strong>
+            🎓
+        </strong>
+
+        <span>
+            شرح منظم
+        </span>
+
+    </div>
+
+
+    <div class="stat-box">
+
+        <strong>
+            🚀
+        </strong>
+
+        <span>
+            تعلم خطوة بخطوة
+        </span>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     END SUBJECT PAGE
+========================================= -->
+
+</main>
+
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+
+<footer class="subject-footer">
+
+    <h3>
+        مستر إسلام زكي
+    </h3>
+
+    <p>
+        الأحياء • الجيولوجيا • العلوم المتكاملة • العلوم
+    </p>
+
+    <small>
+        © 2026 Islam Zaki. All Rights Reserved.
+    </small>
+
+</footer>
+
+
+</body>
+
+</html>
